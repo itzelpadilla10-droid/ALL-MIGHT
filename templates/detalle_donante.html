@@ -1,0 +1,63 @@
+
+{% extends "base.html" %}
+
+{% block titulo %}Detalle del donante | ALL MIGHT{% endblock %}
+
+{% block contenido %}
+
+<section class="seccion-encabezado">
+    <div>
+        <span>05 / COMUNIDAD</span>
+        <h2>Conoce a nuestro héroe 🍎</h2>
+        <p>Cada donante es parte de una gran misión.</p>
+    </div>
+</section>
+
+<div class="detalle-donante">
+
+    <div class="detalle-donante-portada">
+        <span>⭐ HÉROE DE ALL MIGHT</span>
+        <div class="detalle-donante-avatar">🍎</div>
+    </div>
+
+    <div class="detalle-donante-contenido">
+
+        <h2>{{ donante.nombre }}</h2>
+        <p class="detalle-donante-subtitulo">
+            Gracias por formar parte de nuestra comunidad.
+        </p>
+
+        <div class="detalle-donante-datos">
+
+            <div class="detalle-donante-dato">
+                <span>🆔 IDENTIFICACIÓN</span>
+                <strong>{{ donante.id }}</strong>
+                <small>ID del donante</small>
+            </div>
+
+            <div class="detalle-donante-dato">
+                <span>📄 IDENTIFICADOR FISCAL</span>
+
+                <strong class="dato-sensible">
+                    {% if donante.identificador %}
+                        {{ donante.identificador }}
+                    {% else %}
+                        No registrado
+                    {% endif %}
+                </strong>
+
+                <small>Información fiscal registrada</small>
+            </div>
+
+        </div>
+
+        <a href="{{ url_for('pagina_donantes') }}"
+           class="boton-bienvenida">
+            ← Volver al directorio
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

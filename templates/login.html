@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar sesión | ALL MIGHT</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Paytone+One&display=swap" rel="stylesheet">
+</head>
+
+<body class="login-body">
+
+    <main class="login-contenedor">
+
+        <section class="login-personaje">
+            <img src="{{ url_for('static', filename='img/todoroki.png') }}"
+                 alt="Todoroki">
+            <h1>¡PLUS ULTRA!</h1>
+            <p>Juntos podemos alimentar un mundo mejor.</p>
+        </section>
+
+        <section class="login-tarjeta">
+
+            <div class="login-logo">💚 ALL MIGHT</div>
+
+            <h2>¡Bienvenido!</h2>
+            <p>Ingresa a tu cuenta para continuar.</p>
+
+            {% if error %}
+                <div class="mensaje-error">{{ error }}</div>
+            {% endif %}
+
+            {% if mensaje %}
+                <div class="mensaje-exito">{{ mensaje }}</div>
+            {% endif %}
+
+            <form method="POST" action="{{ url_for('login') }}">
+
+                <label>Correo electrónico</label>
+                <input
+                    type="email"
+                    name="correo"
+                    placeholder="tucorreo@gmail.com"
+                    required>
+
+                <label>Contraseña</label>
+                <input
+                    type="password"
+                    name="password"
+                    placeholder="Escribe tu contraseña"
+                    required>
+
+                <div style="text-align: right; margin: 10px 0 18px;">
+                    <a href="{{ url_for('recuperar_contrasena') }}"
+                       style="color: #287a51; font-weight: 800; text-decoration: none;">
+                        ¿Olvidaste tu contraseña?
+                    </a>
+                </div>
+
+                <button type="submit" class="boton-login">
+                    INICIAR SESIÓN →
+                </button>
+
+            </form>
+
+            <div class="login-registro">
+                ¿Todavía no tienes cuenta?
+                <a href="{{ url_for('registro') }}">Crear cuenta</a>
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

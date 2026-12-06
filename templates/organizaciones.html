@@ -1,0 +1,61 @@
+
+{% extends "base.html" %}
+
+{% block titulo %}Organizaciones | ALL MIGHT{% endblock %}
+
+{% block contenido %}
+
+<section class="seccion-encabezado">
+    <div>
+        <span>08 / COMUNIDAD</span>
+        <h2>¡Nuestros aliados! 🤝</h2>
+        <p>Conoce las organizaciones que reciben nuestro apoyo.</p>
+    </div>
+</section>
+
+<div class="indicador indicador-verde">
+    <span>ORGANIZACIONES REGISTRADAS</span>
+    <strong>{{ organizaciones|length }}</strong>
+    <p>Aliados que forman parte de nuestra misión.</p>
+</div>
+
+<div class="tarjetas-alimentos">
+
+    {% for organizacion in organizaciones %}
+
+    <div class="tarjeta-alimento">
+
+        <div class="icono-alimento">
+            🏡
+        </div>
+
+        <span>ORGANIZACIÓN #{{ organizacion.IdOrganizacion }}</span>
+
+        <h3>{{ organizacion.Nombre }}</h3>
+
+        <p>Zona de atención</p>
+
+        {% if organizacion.Zona == 'Sur' %}
+            <strong>🌴 Sur</strong>
+        {% elif organizacion.Zona == 'Centro' %}
+            <strong>🏙️ Centro</strong>
+        {% elif organizacion.Zona == 'Norte' %}
+            <strong>🌄 Norte</strong>
+        {% else %}
+            <strong>{{ organizacion.Zona }}</strong>
+        {% endif %}
+
+        <br><br>
+
+        <a href="{{ url_for('detalle_organizacion', id_organizacion=organizacion.IdOrganizacion) }}"
+           class="boton-detalle">
+            Ver documento →
+        </a>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

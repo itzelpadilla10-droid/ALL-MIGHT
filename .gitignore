@@ -1,0 +1,28 @@
+# Entorno virtual
+venv/
+.venv/
+env/
+
+# Credenciales privadas
+.env
+.env.*
+!.env.example
+
+# Archivos Python temporales
+__pycache__/
+*.py[cod]
+
+# Respaldos y bases de datos locales
+*.bak
+*.mdf
+*.ldf
+*.sqlite
+*.db
+
+# Configuración del editor
+.vscode/
+.idea/
+
+# Archivos temporales
+*.log
+.DS_Store

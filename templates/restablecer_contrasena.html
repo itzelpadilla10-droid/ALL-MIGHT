@@ -1,0 +1,72 @@
+
+{% extends "base.html" %}
+
+{% block titulo %}Nueva contraseña | ALL MIGHT{% endblock %}
+
+{% block contenido %}
+
+<section class="seccion-encabezado">
+    <div>
+        <span>CUENTA / SEGURIDAD</span>
+        <h2>¡Una nueva oportunidad! 🔐</h2>
+        <p>Crea una contraseña nueva para recuperar tu cuenta.</p>
+    </div>
+</section>
+
+<div class="tarjeta-alimento" style="max-width: 550px; margin: 30px auto;">
+
+    <div class="icono-alimento">💚</div>
+
+    {% if exito %}
+
+        <h3>¡Contraseña actualizada!</h3>
+
+        <p>Tu contraseña se cambió correctamente. Ya puedes iniciar sesión con ella.</p>
+
+        <a href="{{ url_for('login') }}" class="boton-detalle">
+            INICIAR SESIÓN →
+        </a>
+
+    {% else %}
+
+        <h3>Crear contraseña nueva</h3>
+
+        {% if error %}
+            <div class="mensaje-error" style="margin: 15px 0;">
+                {{ error }}
+            </div>
+        {% endif %}
+
+        <form method="POST">
+
+            <label>Nueva contraseña</label>
+
+            <input
+                type="password"
+                name="password"
+                placeholder="Mínimo 8 caracteres"
+                minlength="8"
+                required
+                style="width: 100%; padding: 12px; margin: 10px 0 20px; border-radius: 12px; border: 2px solid #ddd;">
+
+            <label>Confirmar contraseña</label>
+
+            <input
+                type="password"
+                name="confirmar"
+                placeholder="Escribe nuevamente tu contraseña"
+                minlength="8"
+                required
+                style="width: 100%; padding: 12px; margin: 10px 0 20px; border-radius: 12px; border: 2px solid #ddd;">
+
+            <button type="submit" class="boton-detalle">
+                GUARDAR NUEVA CONTRASEÑA →
+            </button>
+
+        </form>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,149 @@
+
+{% extends "base.html" %}
+
+{% block titulo %}Trazabilidad | ALL MIGHT{% endblock %}
+
+{% block contenido %}
+
+<section class="seccion-encabezado">
+    <div>
+        <span>11 / CONTROL Y SEGUIMIENTO</span>
+        <h2>¡La historia de cada alimento! 🔎</h2>
+        <p>Consulta los movimientos y cambios registrados en nuestro banco de alimentos.</p>
+    </div>
+</section>
+
+<div class="tarjetas-alimentos">
+
+    <div class="tarjeta-alimento">
+        <div class="icono-alimento">📦</div>
+        <span>MOVIMIENTOS DE INVENTARIO</span>
+        <h3>{{ auditoria_lotes|length }}</h3>
+        <p>Registros de cambios en los lotes.</p>
+    </div>
+
+    <div class="tarjeta-alimento">
+        <div class="icono-alimento">🚚</div>
+        <span>SALIDAS DE ALIMENTOS</span>
+        <h3>{{ auditoria_salidas|length }}</h3>
+        <p>Registros de movimientos de salida.</p>
+    </div>
+
+    <div class="tarjeta-alimento">
+        <div class="icono-alimento">📋</div>
+        <span>CAMBIOS DE SOLICITUDES</span>
+        <h3>{{ auditoria_solicitudes|length }}</h3>
+        <p>Historial de estados de solicitudes.</p>
+    </div>
+
+</div>
+
+<section class="seccion-trazabilidad">
+
+    <h2>📦 Historial de lotes</h2>
+    <p>Consulta los cambios de existencias y caducidades.</p>
+
+    <div class="tabla-trazabilidad">
+        <table>
+            <thead>
+                <tr>
+                    <th>Fecha</th>
+                    <th>Operación</th>
+                    <th>Lote</th>
+                    <th>Existencia anterior</th>
+                    <th>Existencia nueva</th>
+                    <th>Usuario</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for registro in auditoria_lotes %}
+                <tr>
+                    <td>{{ registro.Fecha.strftime('%d/%m/%Y %H:%M') }}</td>
+                    <td><span class="etiqueta-auditoria">{{ registro.Operacion }}</span></td>
+                    <td>#{{ registro.IdLote }}</td>
+                    <td>{{ registro.ExistenciaAnterior if registro.ExistenciaAnterior is not none else '—' }}</td>
+                    <td>{{ registro.ExistenciaNueva if registro.ExistenciaNueva is not none else '—' }}</td>
+                    <td>{{ registro.Usuario }}</td>
+                </tr>
+                {% else %}
+                <tr><td colspan="6">No hay movimientos registrados.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</section>
+
+<section class="seccion-trazabilidad">
+
+    <h2>🚚 Historial de salidas</h2>
+    <p>Consulta las modificaciones registradas en las salidas de alimentos.</p>
+
+    <div class="tabla-trazabilidad">
+        <table>
+            <thead>
+                <tr>
+                    <th>Fecha</th>
+                    <th>Operación</th>
+                    <th>Salida</th>
+                    <th>Cantidad anterior</th>
+                    <th>Cantidad nueva</th>
+                    <th>Usuario</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for registro in auditoria_salidas %}
+                <tr>
+                    <td>{{ registro.Fecha.strftime('%d/%m/%Y %H:%M') }}</td>
+                    <td><span class="etiqueta-auditoria">{{ registro.Operacion }}</span></td>
+                    <td>#{{ registro.IdSalida }}</td>
+                    <td>{{ registro.CantidadAnterior if registro.CantidadAnterior is not none else '—' }}</td>
+                    <td>{{ registro.CantidadNueva if registro.CantidadNueva is not none else '—' }}</td>
+                    <td>{{ registro.Usuario }}</td>
+                </tr>
+                {% else %}
+                <tr><td colspan="6">No hay salidas registradas.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</section>
+
+<section class="seccion-trazabilidad">
+
+    <h2>📋 Historial de solicitudes</h2>
+    <p>Consulta los cambios de estado de las solicitudes.</p>
+
+    <div class="tabla-trazabilidad">
+        <table>
+            <thead>
+                <tr>
+                    <th>Fecha</th>
+                    <th>Operación</th>
+                    <th>Solicitud</th>
+                    <th>Estado anterior</th>
+                    <th>Estado nuevo</th>
+                    <th>Usuario</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for registro in auditoria_solicitudes %}
+                <tr>
+                    <td>{{ registro.Fecha.strftime('%d/%m/%Y %H:%M') }}</td>
+                    <td><span class="etiqueta-auditoria">{{ registro.Operacion }}</span></td>
+                    <td>#{{ registro.IdSolicitud }}</td>
+                    <td>{{ registro.EstadoAnterior if registro.EstadoAnterior is not none else '—' }}</td>
+                    <td>{{ registro.EstadoNuevo if registro.EstadoNuevo is not none else '—' }}</td>
+                    <td>{{ registro.Usuario }}</td>
+                </tr>
+                {% else %}
+                <tr><td colspan="6">No hay solicitudes registradas.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</section>
+
+{% endblock %}

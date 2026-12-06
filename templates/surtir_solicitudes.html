@@ -1,0 +1,116 @@
+
+{% extends "base.html" %}
+
+{% block titulo %}Surtir solicitudes | ALL MIGHT{% endblock %}
+
+{% block contenido %}
+
+<section class="seccion-encabezado">
+    <div>
+        <span>10 / DISTRIBUCIÓN</span>
+        <h2>¡Hora de repartir alimentos! 📦</h2>
+        <p>Revisa los alimentos y cantidades solicitadas antes de confirmar el surtido.</p>
+    </div>
+</section>
+
+<div class="indicador indicador-verde">
+    <span>SOLICITUDES DISPONIBLES</span>
+    <strong>{{ solicitudes|length }}</strong>
+    <p>Solicitudes pendientes de surtir.</p>
+</div>
+
+{% if error %}
+<div class="tarjeta-alimento" style="border: 3px solid #f2a0a0; background: #fff0f0; margin: 20px 0;">
+    <div class="icono-alimento">⚠️</div>
+    <h3 style="color: #b52e35;">¡No se pudo surtir la solicitud!</h3>
+    <p style="color: #8d3434;">{{ error }}</p>
+    <p style="color: #8d3434; font-weight: 800;">
+        Revisa las existencias disponibles antes de intentarlo nuevamente.
+    </p>
+</div>
+{% endif %}
+
+<div class="tarjetas-alimentos">
+
+    {% for solicitud in solicitudes %}
+
+    <div class="tarjeta-alimento">
+
+        <div class="icono-alimento">📦</div>
+
+        <span>FOLIO #{{ solicitud.Folio }}</span>
+
+        <h3>{{ solicitud.Nombre }}</h3>
+
+        <p>Estado de la solicitud</p>
+
+        <div class="estado-lote estado-vigente">
+            {{ solicitud.Estado }}
+        </div>
+
+        <br>
+
+        <details style="text-align: left; margin: 15px 0;">
+            <summary style="cursor: pointer; font-weight: 800; color: #287a51; padding: 12px;">
+                🔍 Ver alimentos solicitados
+            </summary>
+
+            <div style="background: #fffaf0; border-radius: 15px; padding: 15px; margin-top: 12px;">
+
+                {% if solicitud.Detalles %}
+
+                    {% for detalle in solicitud.Detalles %}
+
+                    <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid #eadfca;">
+
+                        <strong>{{ detalle.NombreAlimento }}</strong>
+
+                        <span style="font-weight: 800; color: #287a51;">
+                            {{ detalle.Cantidad }} {{ detalle.Unidad }}
+                        </span>
+
+                    </div>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <p style="color: #a05b28;">
+                        No se encontraron detalles de esta solicitud.
+                    </p>
+
+                {% endif %}
+
+            </div>
+        </details>
+
+        <form method="POST" action="{{ url_for('pagina_surtir_solicitudes') }}">
+
+            <input
+                type="hidden"
+                name="id_solicitud"
+                value="{{ solicitud.IdSolicitud }}"
+            >
+
+            <button type="submit" class="boton-detalle">
+                Confirmar surtido →
+            </button>
+
+        </form>
+
+    </div>
+
+    {% else %}
+
+    <div class="tarjeta-alimento">
+        <div class="icono-alimento">🎉</div>
+        <h3>¡Todo al día!</h3>
+        <p>No hay solicitudes pendientes por surtir.</p>
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}
+

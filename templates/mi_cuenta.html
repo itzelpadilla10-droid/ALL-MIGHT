@@ -1,0 +1,91 @@
+
+
+{% extends "base.html" %}
+
+{% block titulo %}Mi cuenta | ALL MIGHT{% endblock %}
+
+{% block contenido %}
+
+<section class="seccion-encabezado">
+    <div>
+        <span>03 / MI ESPACIO</span>
+        <h2>¡Esta es tu cuenta! 💚</h2>
+        <p>Tu espacio personal dentro de la comunidad ALL MIGHT.</p>
+    </div>
+
+    <img src="{{ url_for('static', filename='img/deku3.png') }}"
+         alt="Deku"
+         class="deku-encabezado">
+</section>
+
+<section class="perfil-contenedor">
+
+    <div class="perfil-portada">
+        <span class="perfil-etiqueta">⭐ HÉROE ALL MIGHT</span>
+
+        <div class="perfil-avatar">
+            🦸
+        </div>
+
+        <h2>{{ usuario.Nombre }}</h2>
+        <p>¡Gracias por formar parte de nuestra comunidad!</p>
+
+        <span class="perfil-rol">
+            {{ usuario.Rol }}
+        </span>
+
+        <div class="perfil-decoracion">PLUS ULTRA!</div>
+    </div>
+
+    <div class="perfil-detalles">
+
+        <div class="perfil-titulo">
+            <span>📋</span>
+            <div>
+                <h3>Mi información</h3>
+                <p>Estos son los datos registrados en tu cuenta.</p>
+            </div>
+        </div>
+
+        <div class="perfil-dato">
+            <span>👤 Nombre completo</span>
+            <strong>{{ usuario.Nombre }}</strong>
+        </div>
+
+        <div class="perfil-dato">
+            <span>📧 Correo electrónico</span>
+            <strong>{{ usuario.Correo }}</strong>
+        </div>
+
+        <div class="perfil-dato">
+            <span>🔐 Tipo de cuenta</span>
+            <strong>{{ usuario.Rol }}</strong>
+        </div>
+
+        <div class="perfil-dato">
+            <span>📅 Fecha de registro</span>
+            <strong>{{ usuario.FechaRegistro.strftime('%d/%m/%Y') }}</strong>
+        </div>
+
+        <div class="perfil-botones">
+            <a href="{{ url_for('cambiar_password') }}" class="boton-perfil boton-seguridad">
+                🔐 Cambiar contraseña
+            </a>
+
+            <a href="{{ url_for('inicio') }}" class="boton-perfil boton-regresar">
+                ← Regresar al inicio
+            </a>
+        </div>
+
+    </div>
+
+</section>
+
+<div class="frase-final">
+    <span>⭐</span>
+    <p>¡Cada héroe tiene una historia que contar!</p>
+    <span>💚</span>
+</div>
+
+{% endblock %}
+```

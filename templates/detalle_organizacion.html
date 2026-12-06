@@ -1,0 +1,39 @@
+
+{% extends "base.html" %}
+
+{% block titulo %}Documento | ALL MIGHT{% endblock %}
+
+{% block contenido %}
+
+<section class="seccion-encabezado">
+    <div>
+        <span>08 / COMUNIDAD</span>
+        <h2>Documento de la organización 🔐</h2>
+        <p>Consulta la información protegida de nuestro aliado.</p>
+    </div>
+</section>
+
+<div class="tarjeta-alimento">
+
+    <div class="icono-alimento">
+        🤝
+    </div>
+
+    <span>ORGANIZACIÓN #{{ organizacion.id }}</span>
+
+    <h3>{{ organizacion.nombre }}</h3>
+
+    <p>Documento descifrado</p>
+
+    <strong>{{ organizacion.documento or 'Sin documento registrado' }}</strong>
+
+    <br><br>
+
+    <a href="{{ url_for('pagina_organizaciones') }}"
+       class="boton-detalle">
+        ← Regresar a organizaciones
+    </a>
+
+</div>
+
+{% endblock %}

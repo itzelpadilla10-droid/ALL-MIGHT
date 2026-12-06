@@ -1,0 +1,98 @@
+
+{% extends "base.html" %}
+
+{% block titulo %}Solicitar alimentos | ALL MIGHT{% endblock %}
+
+{% block contenido %}
+
+<section class="seccion-encabezado">
+    <div>
+        <span>07 / MI ESPACIO</span>
+        <h2>¡Necesitas una mano héroe! 🥕</h2>
+        <p>Solicita los alimentos que necesitas para tu comunidad.</p>
+    </div>
+</section>
+
+<section class="solicitar-contenedor">
+
+    <div class="solicitar-introduccion">
+        <h2>Alimentos disponibles 💚</h2>
+        <p>
+            Selecciona los alimentos que necesitas, indica las cantidades
+            y envía tu solicitud. El administrador revisará tu propuesta.
+        </p>
+    </div>
+
+    {% if mensaje %}
+        <div class="solicitar-mensaje">{{ mensaje }}</div>
+    {% endif %}
+
+    {% if error %}
+        <div class="solicitar-error">{{ error }}</div>
+    {% endif %}
+
+    <form method="POST" action="{{ url_for('solicitar_alimentos') }}">
+
+        <div class="solicitar-lista">
+
+            {% for alimento in alimentos %}
+
+            <article class="solicitar-alimento">
+
+                <div class="solicitar-superior">
+
+                    <label>
+                        <input
+                            type="checkbox"
+                            name="id_alimento"
+                            value="{{ alimento.IdAlimento }}"
+                            {% if (alimento.Existencia or 0) <= 0 %}disabled{% endif %}
+                        >
+
+                        <span>{{ alimento.Nombre }}</span>
+                    </label>
+
+                    <span class="solicitar-unidad">
+                        {{ alimento.Unidad }}
+                    </span>
+
+                </div>
+
+                <div class="solicitar-disponible">
+
+                    {% if (alimento.Existencia or 0) > 0 %}
+                        Disponibles: {{ alimento.Existencia }} {{ alimento.Unidad }}
+                    {% else %}
+                        <span class="sin-existencia">Sin existencias</span>
+                    {% endif %}
+
+                </div>
+
+                <div class="solicitar-cantidad">
+                    <label>Cantidad que necesitas</label>
+
+                    <input
+                        type="number"
+                        name="cantidad_{{ alimento.IdAlimento }}"
+                        min="1"
+                        max="{{ alimento.Existencia or 0 }}"
+                        placeholder="Ej. 5"
+                        {% if (alimento.Existencia or 0) <= 0 %}disabled{% endif %}
+                    >
+                </div>
+
+            </article>
+
+            {% endfor %}
+
+        </div>
+
+        <button type="submit" class="boton-solicitar">
+            📦 Enviar solicitud de alimentos
+        </button>
+
+    </form>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,192 @@
+
+{% extends "base.html" %}
+
+{% block titulo %}Reportes | ALL MIGHT{% endblock %}
+
+{% block contenido %}
+
+
+<div class="acciones-reportes">
+    <button type="button" class="boton-pdf" onclick="window.print()">
+        📄 Descargar reporte PDF
+    </button>
+</div>
+
+
+<section class="seccion-encabezado">
+    <div>
+        <span>12 / ANÁLISIS Y RESULTADOS</span>
+        <h2>¡Nuestros resultados! 📊</h2>
+        <p>Descubre cómo está creciendo nuestro banco de alimentos.</p>
+    </div>
+</section>
+
+<div class="tarjetas-alimentos">
+
+    <div class="tarjeta-alimento">
+        <div class="icono-alimento">🤝</div>
+        <span>DONANTES</span>
+        <h3>{{ total_donantes }}</h3>
+        <p>Personas que apoyan nuestra misión.</p>
+    </div>
+
+    <div class="tarjeta-alimento">
+        <div class="icono-alimento">🏠</div>
+        <span>ORGANIZACIONES</span>
+        <h3>{{ total_organizaciones }}</h3>
+        <p>Organizaciones registradas.</p>
+    </div>
+
+    <div class="tarjeta-alimento">
+        <div class="icono-alimento">🥕</div>
+        <span>TIPOS DE ALIMENTOS</span>
+        <h3>{{ total_alimentos }}</h3>
+        <p>Alimentos registrados.</p>
+    </div>
+
+    <div class="tarjeta-alimento">
+        <div class="icono-alimento">📦</div>
+        <span>LOTES DISPONIBLES</span>
+        <h3>{{ lotes_disponibles }}</h3>
+        <p>Lotes con existencia mayor a cero.</p>
+    </div>
+
+</div>
+
+<section class="seccion-trazabilidad">
+    <h2>📋 Estado de las solicitudes</h2>
+
+    <div class="tarjetas-alimentos">
+
+        <div class="tarjeta-alimento">
+            <div class="icono-alimento">✅</div>
+            <span>CONFIRMADAS</span>
+            <h3>{{ solicitudes_confirmadas }}</h3>
+            <p>Solicitudes surtidas correctamente.</p>
+        </div>
+
+        <div class="tarjeta-alimento">
+            <div class="icono-alimento">⏳</div>
+            <span>PENDIENTES</span>
+            <h3>{{ solicitudes_pendientes }}</h3>
+            <p>Solicitudes esperando surtido.</p>
+        </div>
+
+    </div>
+</section>
+
+<section class="graficas-reportes">
+
+    <div class="tarjeta-grafica">
+        <h3>📊 Resumen del banco</h3>
+        <div class="contenedor-canvas">
+            <canvas
+                id="graficaGeneral"
+                data-donantes="{{ total_donantes }}"
+                data-organizaciones="{{ total_organizaciones }}"
+                data-alimentos="{{ total_alimentos }}"
+                data-lotes="{{ lotes_disponibles }}">
+            </canvas>
+        </div>
+    </div>
+
+    <div class="tarjeta-grafica">
+        <h3>🥧 Estado de solicitudes</h3>
+        <div class="contenedor-canvas">
+            <canvas
+                id="graficaSolicitudes"
+                data-confirmadas="{{ solicitudes_confirmadas }}"
+                data-pendientes="{{ solicitudes_pendientes }}">
+            </canvas>
+        </div>
+    </div>
+
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    const general = document.getElementById('graficaGeneral');
+
+    if (general && typeof Chart !== 'undefined') {
+
+        new Chart(general, {
+            type: 'bar',
+            data: {
+                labels: [
+                    'Donantes',
+                    'Organizaciones',
+                    'Alimentos',
+                    'Lotes disponibles'
+                ],
+                datasets: [{
+                    label: 'Cantidad',
+                    data: [
+                        Number(general.dataset.donantes),
+                        Number(general.dataset.organizaciones),
+                        Number(general.dataset.alimentos),
+                        Number(general.dataset.lotes)
+                    ],
+                    backgroundColor: [
+                        '#f16b43',
+                        '#3158c9',
+                        '#9acb61',
+                        '#f5bd45'
+                    ],
+                    borderRadius: 10
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            precision: 0
+                        }
+                    }
+                }
+            }
+        });
+    }
+
+    const solicitudes = document.getElementById('graficaSolicitudes');
+
+    if (solicitudes && typeof Chart !== 'undefined') {
+
+        new Chart(solicitudes, {
+            type: 'doughnut',
+            data: {
+                labels: ['Confirmadas', 'Pendientes'],
+                datasets: [{
+                    data: [
+                        Number(solicitudes.dataset.confirmadas),
+                        Number(solicitudes.dataset.pendientes)
+                    ],
+                    backgroundColor: [
+                        '#9acb61',
+                        '#f5bd45'
+                    ],
+                    borderWidth: 3,
+                    borderColor: '#fffaf0'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false
+            }
+        });
+    }
+
+});
+</script>
+
+{% endblock %}

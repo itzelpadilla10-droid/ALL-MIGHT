@@ -1,0 +1,76 @@
+
+{% extends "base.html" %}
+
+{% block titulo %}Donantes | ALL MIGHT{% endblock %}
+
+{% block contenido %}
+
+<section class="seccion-encabezado">
+    <div>
+        <span>03 / COMUNIDAD</span>
+        <h2>Nuestros donantes 🍎</h2>
+        <p>Personas que hacen posible esta misión.</p>
+    </div>
+</section>
+
+<form method="GET" action="{{ url_for('pagina_donantes') }}" class="buscador-donantes">
+
+    <input
+        type="text"
+        name="buscar"
+        placeholder="🔎 Buscar por nombre o correo..."
+        value="{{ buscar }}"
+    >
+
+    <button type="submit">Buscar</button>
+
+    <a href="{{ url_for('pagina_donantes') }}">Limpiar</a>
+
+</form>
+
+<a href="{{ url_for('nuevo_donante') }}" class="boton-bienvenida">
+    + Nuevo donante
+</a>
+
+<div class="indicador indicador-naranja">
+    <span>DONANTES REGISTRADOS</span>
+    <strong>{{ donantes|length }}</strong>
+    <p>Personas que ayudan a alimentar más familias.</p>
+</div>
+
+<div class="tabla-donantes">
+    <h2>Directorio de donantes</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Correo electrónico</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for donante in donantes %}
+            <tr>
+                <td>{{ donante.IdDonante }}</td>
+                <td>{{ donante.Nombre }}</td>
+                <td>{{ donante.Correo }}</td>
+                <td>
+                    <a href="{{ url_for('detalle_donante', id_donante=donante.IdDonante) }}"
+                       class="boton-detalle">
+                        Ver detalle →
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    {% if not donantes %}
+        <p>No se encontraron donantes.</p>
+    {% endif %}
+</div>
+
+{% endblock %}

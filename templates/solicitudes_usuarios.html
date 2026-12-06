@@ -1,0 +1,134 @@
+
+{% extends "base.html" %}
+
+{% block titulo %}Solicitudes de usuarios | ALL MIGHT{% endblock %}
+
+{% block contenido %}
+
+<section class="seccion-encabezado">
+    <div>
+        <span>08 / ADMINISTRACIÓN</span>
+        <h2>¡Ayudemos a más héroes! 📦</h2>
+        <p>Consulta y administra las solicitudes de alimentos de nuestra comunidad.</p>
+    </div>
+</section>
+
+<section class="solicitudes-panel">
+
+    <div class="solicitudes-introduccion">
+        <h2>Solicitudes recibidas 💚</h2>
+        <p>
+            Aquí puedes consultar los alimentos que necesitan nuestros usuarios
+            y revisar el estado de cada solicitud.
+        </p>
+    </div>
+
+    {% if solicitudes %}
+
+        <div class="solicitudes-lista">
+
+            {% for solicitud in solicitudes %}
+
+            <article class="solicitud-tarjeta">
+
+                <div class="solicitud-cabecera">
+
+                    <div>
+                        <span class="solicitud-numero">
+                            SOLICITUD #{{ solicitud[0] }}
+                        </span>
+
+                        <h3>{{ solicitud[1] }}</h3>
+                        <p>{{ solicitud[2] }}</p>
+                    </div>
+
+                    <span class="solicitud-estado">
+                        {{ solicitud[4] }}
+                    </span>
+
+                </div>
+
+                <div class="solicitud-datos">
+
+                    <div class="solicitud-dato">
+                        <span>🥕 ALIMENTO</span>
+                        <strong>{{ solicitud[5] }}</strong>
+                    </div>
+
+                    <div class="solicitud-dato">
+                        <span>📦 CANTIDAD</span>
+                        <strong>{{ solicitud[7] }} {{ solicitud[6] }}</strong>
+                    </div>
+
+                </div>
+
+                <div class="solicitud-fecha">
+                    Fecha de solicitud: {{ solicitud[3] }}
+                </div>
+
+
+
+{% if solicitud[4] == 'Pendiente' %}
+
+<div class="solicitud-acciones">
+
+    <form method="POST"
+          action="{{ url_for('aprobar_solicitud_usuario', id_solicitud=solicitud[0]) }}">
+
+        <button type="submit" class="boton-aprobar">
+            ✔ Aprobar solicitud
+        </button>
+
+    </form>
+
+    <form method="POST"
+          action="{{ url_for('rechazar_solicitud_usuario', id_solicitud=solicitud[0]) }}">
+
+        <button type="submit" class="boton-rechazar">
+            ✖ Rechazar solicitud
+        </button>
+
+    </form>
+
+</div>
+
+{% elif solicitud[4] == 'Aprobada' %}
+
+<div class="solicitud-acciones">
+
+    <form method="POST"
+          action="{{ url_for('entregar_solicitud_usuario', id_solicitud=solicitud[0]) }}">
+
+        <button type="submit" class="boton-aprobar">
+            📦 Marcar como entregada
+        </button>
+
+    </form>
+
+</div>
+
+{% endif %}
+
+
+
+            </article>
+
+            {% endfor %}
+
+        </div>
+
+
+
+    {% else %}
+
+        <div class="solicitudes-vacio">
+            <span>📭</span>
+            <h3>Aún no hay solicitudes</h3>
+            <p>Cuando los usuarios soliciten alimentos, aparecerán aquí.</p>
+        </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

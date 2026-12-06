@@ -1,0 +1,93 @@
+
+{% extends "base.html" %}
+
+{% block titulo %}Donar alimentos | ALL MIGHT{% endblock %}
+
+{% block contenido %}
+
+<section class="seccion-encabezado">
+    <div>
+        <span>04 / COMUNIDAD</span>
+        <h2>¡Conviértete en héroe! 🍎</h2>
+        <p>Propón una donación y ayúdanos a alimentar más familias.</p>
+    </div>
+</section>
+
+<section class="donar-contenedor">
+
+    <div class="donar-introduccion">
+        <h2>Tu ayuda hace la diferencia 💚</h2>
+        <p>
+            Selecciona los alimentos que deseas donar, indica la cantidad
+            y registra la fecha de caducidad de cada uno.
+        </p>
+    </div>
+
+    {% if mensaje %}
+        <div class="donar-mensaje">{{ mensaje }}</div>
+    {% endif %}
+
+    {% if error %}
+        <div class="donar-error">{{ error }}</div>
+    {% endif %}
+
+    <form method="POST" action="{{ url_for('donar_alimentos') }}">
+
+        <div class="donar-lista">
+
+            {% for alimento in alimentos %}
+
+            <article class="donar-alimento">
+
+                <div class="donar-alimento-superior">
+                    <label>
+                        <input
+                            type="checkbox"
+                            name="id_alimento"
+                            value="{{ alimento.IdAlimento }}"
+                        >
+                        <span>{{ alimento.Nombre }}</span>
+                    </label>
+
+                    <span class="donar-unidad">
+                        {{ alimento.Unidad }}
+                    </span>
+                </div>
+
+                <div class="donar-campos">
+
+                    <div>
+                        <label>Cantidad</label>
+                        <input
+                            type="number"
+                            name="cantidad_{{ alimento.IdAlimento }}"
+                            min="1"
+                            placeholder="Ej. 10"
+                        >
+                    </div>
+
+                    <div>
+                        <label>Fecha de caducidad</label>
+                        <input
+                            type="date"
+                            name="caducidad_{{ alimento.IdAlimento }}"
+                        >
+                    </div>
+
+                </div>
+
+            </article>
+
+            {% endfor %}
+
+        </div>
+
+        <button type="submit" class="boton-donar">
+            💚 Enviar propuesta de donación
+        </button>
+
+    </form>
+
+</section>
+
+{% endblock %}

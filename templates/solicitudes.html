@@ -1,0 +1,60 @@
+
+{% extends "base.html" %}
+
+{% block titulo %}Solicitudes | ALL MIGHT{% endblock %}
+
+{% block contenido %}
+
+<section class="seccion-encabezado">
+    <div>
+        <span>09 / APOYO COMUNITARIO</span>
+        <h2>¡Solicitudes de alimentos! 📋</h2>
+        <p>Consulta las solicitudes de nuestras organizaciones aliadas.</p>
+    </div>
+</section>
+
+<div class="indicador indicador-azul">
+    <span>SOLICITUDES REGISTRADAS</span>
+    <strong>{{ solicitudes|length }}</strong>
+    <p>Solicitudes recibidas en nuestro banco de alimentos.</p>
+</div>
+
+<div class="tarjetas-alimentos">
+
+    {% for solicitud in solicitudes %}
+
+    <div class="tarjeta-alimento">
+
+        <div class="icono-alimento">
+            {% if solicitud.Estado == 'Confirmada' %}
+                ✅
+            {% else %}
+                ⏳
+            {% endif %}
+        </div>
+
+        <span>FOLIO #{{ solicitud.Folio }}</span>
+
+        <h3>{{ solicitud.Nombre }}</h3>
+
+        <p>Fecha de solicitud</p>
+
+        <strong>{{ solicitud.Fecha.strftime('%d/%m/%Y') }}</strong>
+
+        {% if solicitud.Estado == 'Confirmada' %}
+            <div class="estado-lote estado-vigente">
+                {{ solicitud.Estado }}
+            </div>
+        {% else %}
+            <div class="estado-lote estado-proximo">
+                {{ solicitud.Estado }}
+            </div>
+        {% endif %}
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

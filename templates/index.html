@@ -1,0 +1,259 @@
+
+
+
+{% extends "base.html" %}
+
+{% block titulo %}Inicio | ALL MIGHT{% endblock %}
+
+{% block contenido %}
+
+{% if session.get('rol') == 'Administrador' %}
+
+<!-- PANEL DEL ADMINISTRADOR -->
+
+<div class="encabezado-banco">
+
+    <div class="encabezado-banco-texto">
+        <span>01 / RESUMEN</span>
+        <h2>BANCO DE ALIMENTOS</h2>
+        <p>¡Hola! Cada alimento cuenta 💚</p>
+    </div>
+
+    <div class="encabezado-banco-perfil">
+        <div class="encabezado-banco-avatar">👤</div>
+        <div>
+            <strong>{{ session.get('nombre', 'Invitado') }}</strong>
+            <span>{{ session.get('rol', 'Sin sesión') }}</span>
+        </div>
+    </div>
+
+</div>
+
+<section class="bienvenida">
+
+    <div class="bienvenida-texto">
+        <span class="etiqueta">⭐ BIENVENIDO A ALL MIGHT</span>
+
+        <h1>
+            ¡Juntos hacemos<br>
+            <span>un mundo mejor!</span>
+        </h1>
+
+        <p>
+            Administra donaciones, alimentos y entregas.
+            Cada pequeño esfuerzo puede cambiar una vida.
+        </p>
+
+        <a href="#modulos" class="boton-bienvenida">
+            Explorar plataforma →
+        </a>
+    </div>
+
+    <div class="bienvenida-dibujo">
+        <span class="fruta fruta-uno">🍊</span>
+        <span class="fruta fruta-dos">🥕</span>
+        <span class="fruta fruta-tres">🥦</span>
+
+        <div class="mensaje-dibujo">
+            ¡Tú eres<br>el héroe<br>de esta misión!
+        </div>
+
+        <img src="{{ url_for('static', filename='img/deku.png') }}"
+             alt="Deku feliz"
+             class="deku-banner">
+    </div>
+
+</section>
+
+
+<!-- TARJETAS DEL ADMINISTRADOR -->
+
+<div class="indicadores">
+
+    <article class="indicador indicador-naranja">
+        <div class="indicador-icono">
+            <img src="{{ url_for('static', filename='img/man.png') }}"
+                 alt="Manzana">
+        </div>
+        <span>DONANTES</span>
+        <strong>{{ donantes }}</strong>
+        <p>Personas que hacen posible esta misión.</p>
+    </article>
+
+    <article class="indicador indicador-azul">
+        <div class="indicador-icono">📦</div>
+        <span>INVENTARIO</span>
+        <strong>{{ inventario }}</strong>
+        <p>Control de alimentos y lotes disponibles.</p>
+    </article>
+
+    <article class="indicador indicador-verde">
+        <div class="indicador-icono">🤝</div>
+        <span>ORGANIZACIONES</span>
+        <strong>{{ organizaciones }}</strong>
+        <p>Organizaciones que reciben apoyo.</p>
+    </article>
+
+    <article class="indicador indicador-rosa">
+        <div class="indicador-icono">📝</div>
+        <span>SOLICITUDES</span>
+        <strong>{{ solicitudes }}</strong>
+        <p>Seguimiento de solicitudes de alimentos.</p>
+    </article>
+
+</div>
+
+
+<div class="seccion-encabezado accesos-encabezado" id="modulos">
+    <div>
+        <span>02 / HERRAMIENTAS</span>
+        <h2>¿Qué vamos a hacer hoy?</h2>
+    </div>
+</div>
+
+
+<div class="accesos-rapidos">
+
+    <a href="{{ url_for('pagina_donantes') }}" class="acceso acceso-donantes">
+        <span>🍎</span>
+        <div>
+            <strong>Registrar donante</strong>
+            <p>Agregar personas que desean ayudar.</p>
+        </div>
+        <b>→</b>
+    </a>
+
+    <a href="{{ url_for('pagina_alimentos') }}" class="acceso acceso-alimentos">
+        <span>🥑</span>
+        <div>
+            <strong>Consultar alimentos</strong>
+            <p>Explorar los alimentos registrados.</p>
+        </div>
+        <b>→</b>
+    </a>
+
+    <a href="{{ url_for('pagina_organizaciones') }}" class="acceso acceso-organizaciones">
+        <span>🏡</span>
+        <div>
+            <strong>Organizaciones</strong>
+            <p>Conocer a quienes reciben apoyo.</p>
+        </div>
+        <b>→</b>
+    </a>
+
+    <a href="{{ url_for('pagina_solicitudes') }}" class="acceso acceso-solicitudes">
+        <span>🚚</span>
+        <div>
+            <strong>Gestionar solicitudes</strong>
+            <p>Preparar y entregar alimentos.</p>
+        </div>
+        <b>→</b>
+    </a>
+
+</div>
+
+
+<div class="frase-final">
+    <span>⭐</span>
+    <p>¡Un verdadero héroe comparte lo que tiene!</p>
+    <span>💚</span>
+</div>
+
+
+{% else %}
+
+<!-- PANEL DEL USUARIO -->
+
+<section class="bienvenida">
+
+    <div class="bienvenida-texto">
+        <span class="etiqueta">💚 TU ESPACIO EN ALL MIGHT</span>
+
+        <h1>
+            ¡Hola,<br>
+            <span>{{ session.get('nombre', 'Héroe') }}!</span>
+        </h1>
+
+        <p>
+            Nos alegra tenerte aquí.
+            Cada persona puede hacer algo extraordinario
+            cuando decide ayudar a los demás.
+        </p>
+
+        <a href="#mi-espacio" class="boton-bienvenida">
+            Conocer mi espacio →
+        </a>
+    </div>
+
+    <div class="bienvenida-dibujo">
+        <span class="fruta fruta-uno">🍎</span>
+        <span class="fruta fruta-dos">🥕</span>
+        <span class="fruta fruta-tres">🥦</span>
+
+        <div class="mensaje-dibujo">
+            ¡Todos podemos<br>ser héroes!
+        </div>
+
+        <img src="{{ url_for('static', filename='img/deku.png') }}"
+             alt="Deku feliz"
+             class="deku-banner">
+    </div>
+
+</section>
+
+
+<div class="seccion-encabezado" id="mi-espacio">
+    <div>
+        <span>01 / MI CUENTA</span>
+        <h2>Tu espacio personal</h2>
+    </div>
+
+    <div class="fecha-decorativa">
+        ⭐ ¡Plus Ultra!
+    </div>
+</div>
+
+
+<div class="indicadores">
+
+    <article class="indicador indicador-naranja">
+        <div class="indicador-icono">👤</div>
+        <span>MI NOMBRE</span>
+        <strong>{{ session.get('nombre') }}</strong>
+        <p>Esta es tu cuenta personal.</p>
+    </article>
+
+    <article class="indicador indicador-azul">
+        <div class="indicador-icono">🔐</div>
+        <span>MI ROL</span>
+        <strong>Usuario</strong>
+        <p>Acceso como usuario registrado.</p>
+    </article>
+
+    <article class="indicador indicador-verde">
+        <div class="indicador-icono">🌱</div>
+        <span>MI COMUNIDAD</span>
+        <strong>ALL MIGHT</strong>
+        <p>Formas parte de nuestra comunidad.</p>
+    </article>
+
+</div>
+
+
+<div class="seccion-encabezado accesos-encabezado">
+    <div>
+        <span>02 / BIENVENIDO</span>
+        <h2>¡Gracias por formar parte!</h2>
+    </div>
+</div>
+
+
+<div class="frase-final">
+    <span>⭐</span>
+    <p>¡Un verdadero héroe comparte lo que tiene!</p>
+    <span>💚</span>
+</div>
+
+{% endif %}
+
+{% endblock %}

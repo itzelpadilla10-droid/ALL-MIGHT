@@ -1,0 +1,57 @@
+
+
+{% extends "base.html" %}
+
+{% block titulo %}Recuperar contraseña | ALL MIGHT{% endblock %}
+
+{% block contenido %}
+
+<section class="seccion-encabezado">
+    <div>
+        <span>CUENTA / SEGURIDAD</span>
+        <h2>¡Recuperemos tu acceso! 🔐</h2>
+        <p>Escribe el correo electrónico con el que registraste tu cuenta.</p>
+    </div>
+</section>
+
+<div class="tarjeta-alimento" style="max-width: 550px; margin: 30px auto;">
+
+    <div class="icono-alimento">💌</div>
+
+    <h3>¿Olvidaste tu contraseña?</h3>
+
+    <p>Te enviaremos un enlace para crear una contraseña nueva.</p>
+
+    {% if mensaje %}
+        <div class="mensaje-exito" style="margin: 15px 0;">
+            {{ mensaje }}
+        </div>
+    {% endif %}
+
+    <form method="POST">
+
+        <label>Correo electrónico</label>
+
+        <input
+            type="email"
+            name="correo"
+            placeholder="tucorreo@gmail.com"
+            value="{{ request.form.get('correo', '') }}"
+            required
+            style="width: 100%; padding: 12px; margin: 10px 0 20px; border-radius: 12px; border: 2px solid #ddd;">
+
+        <button type="submit" class="boton-detalle">
+            ENVIAR ENLACE DE RECUPERACIÓN →
+        </button>
+
+    </form>
+
+    <br>
+
+    <a href="{{ url_for('login') }}">
+        ← Volver al inicio de sesión
+    </a>
+
+</div>
+
+{% endblock %}

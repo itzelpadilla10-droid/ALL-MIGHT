@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Crear cuenta | ALL MIGHT</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Paytone+One&display=swap" rel="stylesheet">
+</head>
+
+<body class="login-body">
+
+    <main class="login-contenedor">
+
+        <section class="login-personaje">
+            <img src="{{ url_for('static', filename='img/allmight.png') }}"
+     alt="Bakugo">
+
+            <h1>¡ÚNETE AL EQUIPO!</h1>
+
+            <p>Tu ayuda puede hacer una gran diferencia.</p>
+        </section>
+
+        <section class="login-tarjeta">
+
+            <div class="login-logo">💚 ALL MIGHT</div>
+
+            <h2>¡Crea tu cuenta!</h2>
+
+            <p>Regístrate para formar parte de nuestro equipo.</p>
+
+            {% if error %}
+                <div class="mensaje-error">{{ error }}</div>
+            {% endif %}
+
+            <form method="POST" action="{{ url_for('registro') }}">
+
+                <label>Nombre completo</label>
+
+                <input
+                    type="text"
+                    name="nombre"
+                    placeholder="Escribe tu nombre"
+                    maxlength="100"
+                    required>
+
+                <label>Correo electrónico</label>
+
+                <input
+                    type="email"
+                    name="correo"
+                    placeholder="tucorreo@gmail.com"
+                    maxlength="150"
+                    required>
+
+                <label>Contraseña</label>
+
+                <input
+                    type="password"
+                    name="password"
+                    placeholder="Crea una contraseña"
+                    minlength="8"
+                    required>
+
+                <label>Confirmar contraseña</label>
+
+                <input
+                    type="password"
+                    name="confirmar_password"
+                    placeholder="Repite tu contraseña"
+                    minlength="8"
+                    required>
+
+                <button type="submit" class="boton-login">
+                    CREAR MI CUENTA →
+                </button>
+
+            </form>
+
+            <div class="login-registro">
+                ¿Ya tienes una cuenta?
+                <a href="{{ url_for('login') }}">Iniciar sesión</a>
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,58 @@
+
+{% extends "base.html" %}
+
+{% block titulo %}Alimentos | ALL MIGHT{% endblock %}
+
+{% block contenido %}
+
+<section class="seccion-encabezado">
+    <div>
+        <span>06 / INVENTARIO</span>
+        <h2>¡Nuestros alimentos! 🥕</h2>
+        <p>Conoce los alimentos que hacen posible nuestra misión.</p>
+    </div>
+</section>
+
+<div class="indicador indicador-naranja">
+    <span>ALIMENTOS REGISTRADOS</span>
+    <strong>{{ alimentos|length }}</strong>
+    <p>Productos disponibles en nuestro catálogo.</p>
+</div>
+
+<div class="tarjetas-alimentos">
+
+    {% for alimento in alimentos %}
+
+    <div class="tarjeta-alimento">
+
+        <div class="icono-alimento">
+            {% if alimento.Nombre == 'Cereal' %}
+                🥣
+            {% elif alimento.Nombre == 'Leche' %}
+                🥛
+            {% elif alimento.Nombre == 'Aceite' %}
+                🫒
+            {% elif alimento.Nombre == 'Arroz' %}
+                🍚
+            {% elif alimento.Nombre == 'Frijol' %}
+                🫘
+            {% else %}
+                🍎
+            {% endif %}
+        </div>
+
+        <span>ALIMENTO #{{ alimento.IdAlimento }}</span>
+
+        <h3>{{ alimento.Nombre }}</h3>
+
+        <p>Unidad de medida</p>
+
+        <strong>{{ alimento.Unidad }}</strong>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

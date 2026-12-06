@@ -1,0 +1,207 @@
+
+{% extends "base.html" %}
+
+{% block titulo %}Mis movimientos | ALL MIGHT{% endblock %}
+
+{% block contenido %}
+
+<section class="seccion-encabezado">
+    <div>
+        <span>06 / MI ESPACIO</span>
+        <h2>¡Mi actividad en ALL MIGHT! ⭐</h2>
+        <p>Consulta tus donaciones y solicitudes en un solo lugar.</p>
+    </div>
+</section>
+
+<section class="movimientos-contenedor">
+
+    <!-- MIS DONACIONES -->
+
+    <div class="movimientos-seccion">
+
+        <div class="movimientos-titulo">
+            <span>💚</span>
+            <div>
+                <h2>Mis donaciones</h2>
+                <p>Alimentos que has propuesto compartir.</p>
+            </div>
+        </div>
+
+        {% if donaciones %}
+
+        <div class="movimientos-lista">
+
+            {% for donacion in donaciones %}
+
+            <article class="movimiento-tarjeta">
+
+                <div class="movimiento-cabecera">
+                    <h3>Donación #{{ donacion[0] }}</h3>
+                    <span class="movimiento-estado">
+                        {{ donacion[2] }}
+                    </span>
+                </div>
+
+                <div class="movimiento-detalles">
+
+                    <div>
+                        <span>🍎 ALIMENTO</span>
+                        <strong>{{ donacion[3] or 'Sin alimentos' }}</strong>
+                    </div>
+
+                    <div>
+                        <span>📦 CANTIDAD</span>
+                        <strong>
+                            {% if donacion[5] is not none %}
+                                {{ donacion[5] }} {{ donacion[4] }}
+                            {% else %}
+                                -
+                            {% endif %}
+                        </strong>
+                    </div>
+
+                    <div>
+                        <span>📅 CADUCIDAD</span>
+                        <strong>{{ donacion[6] or '-' }}</strong>
+                    </div>
+
+                </div>
+
+                <div class="movimiento-fecha">
+                    Fecha de propuesta: {{ donacion[1] }}
+                </div>
+
+            </article>
+
+            {% endfor %}
+
+        </div>
+
+        {% else %}
+
+        <div class="movimiento-vacio">
+            <span>🍏</span>
+            <p>Aún no has enviado propuestas de donación.</p>
+        </div>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- MIS SOLICITUDES -->
+
+    <div class="movimientos-seccion">
+
+        <div class="movimientos-titulo">
+            <span>📦</span>
+            <div>
+                <h2>Mis solicitudes</h2>
+                <p>Consulta los alimentos que has solicitado.</p>
+            </div>
+        </div>
+
+        {% if solicitudes %}
+
+        <div class="movimientos-lista">
+
+            {% for solicitud in solicitudes %}
+
+            <article class="movimiento-tarjeta">
+
+                <div class="movimiento-cabecera">
+                    <h3>Solicitud #{{ solicitud[0] }}</h3>
+                   
+{% if solicitud[2] == 'Pendiente' %}
+
+    <span class="movimiento-estado estado-pendiente">
+        🟡 Pendiente
+    </span>
+
+{% elif solicitud[2] == 'Aprobada' %}
+
+    <span class="movimiento-estado estado-aprobada">
+        🟢 Aprobada
+    </span>
+
+{% elif solicitud[2] == 'Entregada' %}
+
+    <span class="movimiento-estado estado-entregada">
+        💚 Entregada
+    </span>
+
+{% elif solicitud[2] == 'Rechazada' %}
+
+    <span class="movimiento-estado estado-rechazada">
+        🔴 Rechazada
+    </span>
+
+{% endif %}
+
+
+                </div>
+
+                <div class="movimiento-detalles">
+
+                    <div>
+                        <span>🥕 ALIMENTO</span>
+                        <strong>{{ solicitud[3] or 'Sin alimentos' }}</strong>
+                    </div>
+
+                    <div>
+                        <span>📦 CANTIDAD</span>
+                        <strong>
+                            {% if solicitud[5] is not none %}
+                                {{ solicitud[5] }} {{ solicitud[4] }}
+                            {% else %}
+                                -
+                            {% endif %}
+                        </strong>
+                    </div>
+
+                </div>
+
+                <div class="movimiento-fecha">
+                    Fecha de solicitud: {{ solicitud[1] }}
+                </div>
+
+
+<div class="movimiento-mensaje">
+
+    {% if solicitud[2] == 'Pendiente' %}
+        Estamos revisando tu solicitud. ¡Gracias por esperar! 💛
+
+    {% elif solicitud[2] == 'Aprobada' %}
+        ¡Tu solicitud fue autorizada! Pronto recibirás tus alimentos. 🎉
+
+    {% elif solicitud[2] == 'Entregada' %}
+        ¡Tus alimentos ya fueron entregados! Gracias por formar parte de ALL MIGHT. 💚
+
+    {% elif solicitud[2] == 'Rechazada' %}
+        Tu solicitud no pudo ser aprobada. Gracias por tu comprensión. 💙
+
+    {% endif %}
+
+</div>
+
+
+            </article>
+
+            {% endfor %}
+
+        </div>
+
+        {% else %}
+
+        <div class="movimiento-vacio">
+            <span>📋</span>
+            <p>Aún no has realizado solicitudes de alimentos.</p>
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+{% endblock %}

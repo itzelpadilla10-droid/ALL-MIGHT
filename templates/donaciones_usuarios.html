@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+
+{% block titulo %}Donaciones de usuarios | ALL MIGHT{% endblock %}
+
+{% block contenido %}
+
+<section class="seccion-encabezado">
+    <div>
+        <span>05 / ADMINISTRACIÓN</span>
+        <h2>Propuestas de donación 💚</h2>
+        <p>Revisa los alimentos que nuestra comunidad desea donar.</p>
+    </div>
+</section>
+
+<section class="donaciones-panel">
+
+    <div class="donaciones-presentacion">
+        <div>
+            <span>COMUNIDAD ALL MIGHT</span>
+            <h2>¡Nuevos héroes en acción! 🍎</h2>
+            <p>Estas son las propuestas que han enviado nuestros usuarios.</p>
+        </div>
+        <div class="donaciones-decoracion">💚</div>
+    </div>
+
+    {% if donaciones %}
+
+        <div class="donaciones-lista">
+
+            {% for donacion in donaciones %}
+
+            <article class="donacion-tarjeta">
+
+                <div class="donacion-cabecera">
+                    <div>
+                        <span class="donacion-numero">PROPUESTA #{{ donacion[0] }}</span>
+                        <h3>{{ donacion[1] }}</h3>
+                        <p>{{ donacion[2] }}</p>
+                    </div>
+
+                    <span class="donacion-estado">
+                        {{ donacion[4] }}
+                    </span>
+                </div>
+
+                <div class="donacion-datos">
+
+                    <div class="donacion-dato">
+                        <span>🍚 ALIMENTO</span>
+                        <strong>{{ donacion[5] }}</strong>
+                    </div>
+
+                    <div class="donacion-dato">
+                        <span>📦 CANTIDAD</span>
+                        <strong>{{ donacion[7] }} {{ donacion[6] }}</strong>
+                    </div>
+
+                    <div class="donacion-dato">
+                        <span>📅 CADUCIDAD</span>
+                        <strong>{{ donacion[8] }}</strong>
+                    </div>
+
+                </div>
+
+                <div class="donacion-fecha">
+                    Fecha de propuesta: {{ donacion[3] }}
+                </div>
+
+
+{% if donacion[4] == 'Pendiente' %}
+
+<div class="donacion-acciones">
+
+    <form method="POST"
+          action="{{ url_for('aprobar_donacion', id_donacion=donacion[0]) }}">
+
+        <button type="submit" class="boton-aprobar">
+            ✔ Aprobar donación
+        </button>
+
+    </form>
+
+    <form method="POST"
+          action="{{ url_for('rechazar_donacion', id_donacion=donacion[0]) }}">
+
+        <button type="submit" class="boton-rechazar">
+            ✖ Rechazar
+        </button>
+
+    </form>
+
+</div>
+
+{% endif %}
+
+
+            </article>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="donaciones-vacio">
+            <span>🍎</span>
+            <h3>Aún no hay propuestas</h3>
+            <p>Cuando alguien quiera donar alimentos, aparecerán aquí.</p>
+        </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

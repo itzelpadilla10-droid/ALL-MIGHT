@@ -1,0 +1,130 @@
+
+{% extends "base.html" %}
+
+{% block titulo %}Acerca de nosotros | ALL MIGHT{% endblock %}
+
+{% block contenido %}
+
+<!-- PORTADA -->
+<section class="acerca-portada">
+
+    <div class="acerca-texto">
+        <span>⭐ CONOCE ALL MIGHT</span>
+
+        <h1>
+            ¡Alimentar también<br>
+            es una forma de<br>
+            <span>ser héroe!</span>
+        </h1>
+
+        <p>
+            Somos un banco de alimentos comprometido con conectar
+            la solidaridad de los donantes con las necesidades
+            de las organizaciones y comunidades.
+        </p>
+
+        <a href="#nuestra-mision" class="boton-bienvenida">
+            Conoce nuestra misión →
+        </a>
+    </div>
+
+    <div class="acerca-ilustracion">
+        <span>🍎</span>
+        <span>🥕</span>
+        <span>🥦</span>
+
+        <div class="acerca-personaje">
+            <img src="{{ url_for('static', filename='img/deku2.png') }}"
+                 alt="Deku de ALL MIGHT">
+        </div>
+
+        <div class="acerca-mensaje">
+            ¡Juntos somos<br>más fuertes!
+        </div>
+    </div>
+
+</section>
+
+<!-- PROPOSITO -->
+<section class="acerca-proposito">
+
+    <span>01 / NUESTRO PROPÓSITO</span>
+
+    <h2>Pequeñas acciones,<br>grandes cambios. 💚</h2>
+
+    <p>
+        En ALL MIGHT creemos que ningún alimento debería desperdiciarse
+        cuando existen personas que lo necesitan. Nuestra plataforma
+        permite organizar donaciones, controlar inventarios y facilitar
+        la distribución de alimentos.
+    </p>
+
+</section>
+
+<!-- MISION Y VISION -->
+<div class="acerca-tarjetas" id="nuestra-mision">
+
+    <article class="acerca-tarjeta acerca-mision">
+        <div>🌱</div>
+        <span>02 / NUESTRA MISIÓN</span>
+        <h2>Compartir esperanza</h2>
+        <p>
+            Administrar y facilitar la distribución de alimentos
+            mediante una gestión organizada, transparente y eficiente,
+            conectando donantes con organizaciones que necesitan apoyo.
+        </p>
+    </article>
+
+    <article class="acerca-tarjeta acerca-vision">
+        <div>⭐</div>
+        <span>03 / NUESTRA VISIÓN</span>
+        <h2>Un futuro sin hambre</h2>
+        <p>
+            Ser una plataforma que contribuya a reducir el desperdicio
+            de alimentos y fortalezca la solidaridad entre las personas
+            y las comunidades.
+        </p>
+    </article>
+
+</div>
+
+<!-- OBJETIVOS -->
+<section class="acerca-objetivos">
+
+    <span>04 / NUESTROS OBJETIVOS</span>
+    <h2>¿Qué queremos lograr?</h2>
+
+    <div class="objetivos-lista">
+
+        <div>
+            <span>🍎</span>
+            <p><strong>Organizar donaciones.</strong> Facilitar el registro y seguimiento de los donantes.</p>
+        </div>
+
+        <div>
+            <span>📦</span>
+            <p><strong>Controlar inventarios.</strong> Mantener información organizada sobre los alimentos disponibles.</p>
+        </div>
+
+        <div>
+            <span>🤝</span>
+            <p><strong>Apoyar organizaciones.</strong> Facilitar la gestión de solicitudes y entregas.</p>
+        </div>
+
+        <div>
+            <span>🌎</span>
+            <p><strong>Reducir desperdicios.</strong> Promover un mejor aprovechamiento de los alimentos.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CIERRE -->
+<div class="acerca-final">
+    <h2>¡PLUS ULTRA! ⭐</h2>
+    <p>Un alimento compartido puede cambiar una vida.</p>
+    <span>ALL MIGHT · JUNTOS HACEMOS UN MUNDO MEJOR 💚</span>
+</div>
+
+{% endblock %}

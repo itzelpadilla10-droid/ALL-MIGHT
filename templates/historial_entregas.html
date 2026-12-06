@@ -1,0 +1,94 @@
+
+{% extends "base.html" %}
+
+{% block titulo %}Historial de entregas | ALL MIGHT{% endblock %}
+
+{% block contenido %}
+
+<section class="seccion-encabezado">
+    <div>
+        <span>09 / ADMINISTRACIÓN</span>
+        <h2>¡Héroes que ya recibieron ayuda! 📦</h2>
+        <p>Consulta el historial de alimentos entregados a nuestra comunidad.</p>
+    </div>
+</section>
+
+<section class="historial-entregas-panel">
+
+    <div class="historial-entregas-intro">
+        <h2>Registro de entregas 💚</h2>
+        <p>
+            Aquí puedes consultar quién recibió alimentos,
+            qué productos se entregaron y de qué lotes provinieron.
+        </p>
+    </div>
+
+    {% if entregas %}
+
+    <div class="historial-entregas-lista">
+
+        {% for entrega in entregas %}
+
+        <article class="historial-entrega-tarjeta">
+
+            <div class="historial-entrega-cabecera">
+
+                <div>
+                    <span>ENTREGA #{{ entrega[0] }}</span>
+                    <h3>{{ entrega[2] }}</h3>
+                    <p>{{ entrega[3] }}</p>
+                </div>
+
+                <span class="historial-entrega-estado">
+                    ✔ ENTREGADA
+                </span>
+
+            </div>
+
+            <div class="historial-entrega-datos">
+
+                <div>
+                    <span>📋 SOLICITUD</span>
+                    <strong>#{{ entrega[1] }}</strong>
+                </div>
+
+                <div>
+                    <span>🥕 ALIMENTO</span>
+                    <strong>{{ entrega[4] }}</strong>
+                </div>
+
+                <div>
+                    <span>📦 CANTIDAD</span>
+                    <strong>{{ entrega[6] }} {{ entrega[5] }}</strong>
+                </div>
+
+                <div>
+                    <span>🏷️ LOTE DE ORIGEN</span>
+                    <strong>#{{ entrega[7] }}</strong>
+                </div>
+
+            </div>
+
+            <div class="historial-entrega-fecha">
+                📅 Fecha de entrega: {{ entrega[8] }}
+            </div>
+
+        </article>
+
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+
+    <div class="historial-entregas-vacio">
+        <span>📭</span>
+        <h3>Aún no hay entregas registradas</h3>
+        <p>Cuando se confirmen nuevas entregas, aparecerán aquí.</p>
+    </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

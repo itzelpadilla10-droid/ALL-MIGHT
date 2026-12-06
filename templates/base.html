@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block titulo %}ALL MIGHT | Banco de Alimentos{% endblock %}</title>
+
+   <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}?v=3">
+
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Paytone+One&display=swap" rel="stylesheet">
+</head>
+
+<body class="panel-body">
+
+    <aside class="sidebar">
+
+        <a href="/" class="logo logo-sidebar">
+            ALL <span>MIGHT</span><span class="punto">.</span>
+        </a>
+
+        <div class="sidebar-adorno">
+            <span>⭐</span>
+            <span>🍎</span>
+            <span>🥕</span>
+        </div>
+
+        <p class="menu-titulo">MENÚ PRINCIPAL</p>
+
+        {% if session.get('id_usuario') %}
+
+            <a href="{{ url_for('logout') }}" class="menu-link">
+                <span>🚪</span> Cerrar sesión
+            </a>
+
+        {% else %}
+
+            <a href="{{ url_for('login') }}" class="menu-link">
+                <span>🔐</span> Iniciar sesión
+            </a>
+
+        {% endif %}
+
+        <nav class="menu-lateral">
+
+            <a href="/" class="menu-link activo">
+                <span>🏠</span> Inicio
+            </a>
+
+            <a href="{{ url_for('mi_cuenta') }}" class="menu-link">
+    <span>👤</span> Mi cuenta
+</a>
+
+            {% if session.get('rol') == 'Administrador' %}
+
+                <p class="menu-categoria">GESTIÓN DE ALIMENTOS</p>
+
+                <a href="{{ url_for('pagina_donantes') }}" class="menu-link">
+                    <span>🍊</span> Donantes
+                </a>
+
+
+<a href="{{ url_for('pagina_donaciones_usuarios') }}" class="menu-link">
+    <span>💚</span> Donaciones de usuarios
+</a>
+
+
+<a href="{{ url_for('pagina_solicitudes_usuarios') }}" class="menu-link">
+    <span>📦</span> Solicitudes de usuarios
+</a>
+
+
+<a href="{{ url_for('pagina_historial_entregas') }}" class="menu-link">
+    <span>📋</span> Historial de entregas
+</a>
+
+
+                <a href="{{ url_for('pagina_alimentos') }}" class="menu-link">
+                    <span>🥕</span> Alimentos
+                </a>
+
+                <a href="{{ url_for('pagina_inventario') }}" class="menu-link">
+                    <span>📦</span> Inventario
+                </a>
+
+                <p class="menu-categoria">GESTIÓN SOCIAL</p>
+
+                <a href="{{ url_for('pagina_organizaciones') }}" class="menu-link">
+                    <span>🤝</span> Organizaciones
+                </a>
+
+                <a href="{{ url_for('pagina_solicitudes') }}" class="menu-link">
+                    <span>📋</span> Solicitudes
+                </a>
+
+                <a href="{{ url_for('pagina_surtir_solicitudes') }}" class="menu-link">
+                    <span>📦</span> Surtir solicitudes
+                </a>
+
+                <p class="menu-categoria">CONTROL Y ANÁLISIS</p>
+
+                <a href="{{ url_for('pagina_trazabilidad') }}" class="menu-link">
+                    <span>🔎</span> Trazabilidad
+                </a>
+
+                <a href="{{ url_for('pagina_reportes') }}" class="menu-link">
+                    <span>📊</span> Reportes
+                </a>
+
+          
+{% else %}
+
+    <p class="menu-categoria">MI ESPACIO</p>
+
+    <a href="{{ url_for('pagina_alimentos') }}" class="menu-link">
+        <span>🥕</span> Catálogo de alimentos
+    </a>
+
+    <a href="{{ url_for('donar_alimentos') }}" class="menu-link">
+        <span>💚</span> Donar alimentos
+    </a>
+
+
+<a href="{{ url_for('mis_movimientos') }}" class="menu-link">
+    <span>📋</span> Mis movimientos
+</a>
+
+
+<a href="{{ url_for('solicitar_alimentos') }}" class="menu-link">
+    <span>📦</span> Solicitar alimentos
+</a>
+
+
+
+{% endif %}
+
+
+        </nav>
+
+        <div class="sidebar-final">
+            <div class="sidebar-dibujo">🌻</div>
+            <p>Pequeñas acciones,<br>grandes cambios.</p>
+            <span>ALL MIGHT · 2026</span>
+        </div>
+
+    </aside>
+
+    <main class="contenido-panel">
+
+        
+{% if request.endpoint != 'inicio' %}
+
+<header class="barra-superior">
+
+    <div class="perfil">
+        <div class="perfil-icono">🌱</div>
+
+        <div>
+            <strong>{{ session.get('nombre', 'Invitado') }}</strong>
+            <span>{{ session.get('rol', 'Sin sesión') }}</span>
+        </div>
+    </div>
+
+</header>
+
+{% endif %}
+
+
+        <section class="contenido-principal">
+            {% block contenido %}{% endblock %}
+        </section>
+
+        
+<footer class="footer-panel">
+
+    <div class="footer-decoracion">
+        🍎 🥕 🍊 🌽 🥦
+    </div>
+
+    <div class="footer-contenido">
+        <span class="footer-etiqueta">⭐ UNA MISIÓN QUE NOS UNE</span>
+
+        <h2>¡Juntos alimentamos la esperanza!</h2>
+
+        <p>
+            Hecho con amor 💚 para dar alimento
+            a quienes lo necesitan.
+        </p>
+
+        <div class="footer-plus-ultra">
+            PLUS ULTRA · ALL MIGHT
+        </div>
+    </div>
+
+    <div class="footer-final">
+        <span>💙</span>
+        <span>🧡</span>
+        <span>💚</span>
+    </div>
+
+</footer>
+
+
+    </main>
+
+</body>
+</html>

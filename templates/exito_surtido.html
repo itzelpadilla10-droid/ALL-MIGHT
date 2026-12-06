@@ -1,0 +1,51 @@
+
+{% extends "base.html" %}
+
+{% block titulo %}¡Surtido exitoso! | ALL MIGHT{% endblock %}
+
+{% block contenido %}
+
+<div class="exito-contenedor">
+
+    <!-- DEKU A LA IZQUIERDA -->
+    <img src="{{ url_for('static', filename='img/deku1.png') }}"
+         class="personaje-exito personaje-deku"
+         alt="Deku">
+
+    <!-- TARJETA CENTRAL -->
+    <section class="exito-surtido">
+
+        <div class="exito-ilustracion">
+            📦
+        </div>
+
+        <span class="exito-etiqueta">¡MISIÓN CUMPLIDA!</span>
+
+        <h2>¡Solicitud surtida correctamente!</h2>
+
+        <p>
+            Los alimentos han sido descontados del inventario
+            y las salidas quedaron registradas.
+        </p>
+
+        <div class="exito-decoracion">
+            🥕 🍎 🥦 🍊
+        </div>
+
+        <h3>¡Cada alimento cuenta! 💚</h3>
+
+        <a href="{{ url_for('pagina_surtir_solicitudes') }}"
+           class="boton-exito">
+            Regresar a solicitudes →
+        </a>
+
+    </section>
+
+    <!-- ALL MIGHT A LA DERECHA -->
+    <img src="{{ url_for('static', filename='img/allmight2.png') }}"
+         class="personaje-exito personaje-allmight"
+         alt="All Might">
+
+</div>
+
+{% endblock %}
