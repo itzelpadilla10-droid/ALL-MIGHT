@@ -25,6 +25,21 @@ app = Flask(__name__)
 
 app.secret_key = os.getenv("SECRET_KEY")
 
+# ==========================================
+# CONEXIÓN A AZURE SQL SERVER
+# ==========================================
+
+conexion_bd = (
+    "DRIVER={ODBC Driver 18 for SQL Server};"
+    f"SERVER=tcp:{os.getenv('AZURE_SQL_SERVER')},1433;"
+    f"DATABASE={os.getenv('AZURE_SQL_DATABASE')};"
+    f"UID={os.getenv('AZURE_SQL_USER')};"
+    f"PWD={os.getenv('AZURE_SQL_PASSWORD')};"
+    "Encrypt=yes;"
+    "TrustServerCertificate=no;"
+    "Connection Timeout=30;"
+)
+
 
 # ==========================================
 # CONFIGURACIÓN DE CORREO ALL MIGHT
@@ -136,13 +151,20 @@ def requerir_sesion():
         return redirect(url_for("login"))
 
 
-# CONEXIÓN A SQL SERVER
+
+# ==========================================
+# CONEXIÓN A AZURE SQL SERVER
+# ==========================================
+
 conexion_bd = (
     "DRIVER={ODBC Driver 18 for SQL Server};"
-    "SERVER=LAPTOP-OTQPF78C\\SQLEXPRESS;"
-    "DATABASE=Banco_De_Alimentos;"
-    "Trusted_Connection=yes;"
-    "TrustServerCertificate=yes;"
+    f"SERVER=tcp:{os.getenv('AZURE_SQL_SERVER')},1433;"
+    f"DATABASE={os.getenv('AZURE_SQL_DATABASE')};"
+    f"UID={os.getenv('AZURE_SQL_USER')};"
+    f"PWD={os.getenv('AZURE_SQL_PASSWORD')};"
+    "Encrypt=yes;"
+    "TrustServerCertificate=no;"
+    "Connection Timeout=30;"
 )
 
 
